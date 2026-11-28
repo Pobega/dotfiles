@@ -1,0 +1,18 @@
+[Unit]
+Description=SearXNG Local Metasearch
+After=network-online.target
+Wants=network-online.target
+
+[Container]
+ContainerName=searxng
+Image=docker.io/searxng/searxng:latest
+AutoUpdate=registry
+PublishPort=127.0.0.1:8888:8080
+Volume=%h/.local/share/searxng:/etc/searxng:Z
+
+[Service]
+Restart=always
+TimeoutStartSec=900
+
+[Install]
+WantedBy=default.target

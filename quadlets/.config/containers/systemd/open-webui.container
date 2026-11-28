@@ -1,0 +1,27 @@
+[Unit]
+Description=Open WebUI
+After=network-online.target llamaswap.service searxng.service
+Wants=network-online.target
+
+[Container]
+ContainerName=open-webui
+Image=ghcr.io/open-webui/open-webui:main
+AutoUpdate=registry
+Volume=open-webui:/app/backend/data
+Environment=ENABLE_PERSISTENT_CONFIG=False
+Environment=ENABLE_OLLAMA_API=False
+Environment=OPENAI_API_BASE_URL=http://127.0.0.1:9999/v1
+Environment=OPENAI_API_KEY=sk-local
+Environment=ENABLE_WEB_SEARCH=True
+Environment=WEB_SEARCH_ENGINE=searxng
+Environment=SEARXNG_QUERY_URL=http://127.0.0.1:8888/search?q=<query>&format=json
+Environment=WEB_SEARCH_RESULT_COUNT=5
+Environment=WEB_SEARCH_CONCURRENT_REQUESTS=5
+Network=host
+
+[Service]
+Restart=always
+TimeoutStartSec=900
+
+[Install]
+WantedBy=default.target
