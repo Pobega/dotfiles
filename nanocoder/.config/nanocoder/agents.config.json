@@ -4,11 +4,51 @@
       {
         "name": "llama-cpp",
         "models": [
+          "inkling2",
+          "qwen3-coder",
+          "devstral",
+          "qwen3.8",
           "qwen3",
           "gpt-oss"
         ],
         "baseUrl": "http://thelio:9999/v1"
       }
     ]
+  },
+  "mcpServers": {
+    "searxng": {
+      "transport": "stdio",
+      "command": "uvx",
+      "args": [
+        "--with",
+        "fastmcp<3",
+        "searxng-mcp-server",
+        "--searxng-url",
+        "http://127.0.0.1:8888"
+      ],
+      "description": "Local SearXNG web search and URL markdown reader",
+      "alwaysAllow": [
+        "search_web",
+        "search_news",
+        "fetch_url"
+      ]
+    },
+    "fetch": {
+      "transport": "stdio",
+      "command": "uvx",
+      "args": [
+        "mcp-server-fetch"
+      ],
+      "description": "Fetch web pages as clean Markdown",
+      "alwaysAllow": [
+        "fetch"
+      ]
+    },
+    "context7": {
+      "transport": "http",
+      "url": "https://mcp.context7.com/mcp",
+      "timeout": 45000,
+      "description": "Up-to-date official library and framework documentation"
+    }
   }
 }
