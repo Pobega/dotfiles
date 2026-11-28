@@ -1,0 +1,60 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "provider": {
+    "llamaswap": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Llama Swap (local)",
+      "options": {
+        "baseURL": "http://127.0.0.1:9999/v1",
+        "apiKey": "sk-local"
+      },
+      "models": {
+        "inkling2": {
+          "name": "Inkling 2 Mini (UD-Q4_K_XL)"
+        },
+        "qwen3-coder": {
+          "name": "Qwen3 Coder 30B-A3B (UD-Q4_K_XL)"
+        },
+        "devstral": {
+          "name": "Devstral Small 2 24B (UD-Q4_K_XL)"
+        },
+        "qwen3.8": {
+          "name": "Qwen3.8 27B (UD-IQ4_XS)"
+        },
+        "qwen3": {
+          "name": "Qwen3.6 35B-A3B (UD-Q4_K_M)"
+        },
+        "gpt-oss": {
+          "name": "GPT-OSS 20B (UD-Q8_K_XL)"
+        }
+      }
+    }
+  },
+  "mcp": {
+    "searxng": {
+      "type": "local",
+      "enabled": true,
+      "command": [
+        "uvx",
+        "--with",
+        "fastmcp<3",
+        "searxng-mcp-server",
+        "--searxng-url",
+        "http://127.0.0.1:8888"
+      ]
+    },
+    "fetch": {
+      "type": "local",
+      "enabled": true,
+      "command": [
+        "uvx",
+        "mcp-server-fetch"
+      ]
+    },
+    "context7": {
+      "type": "remote",
+      "enabled": true,
+      "url": "https://mcp.context7.com/mcp"
+    }
+  }
+}
