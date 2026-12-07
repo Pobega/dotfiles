@@ -13,6 +13,7 @@ toolbox_commands=(
     "vim"
     "nvim"
     "rg"
+    "make"
     "stow"
     "tmux"
     "copilot"
